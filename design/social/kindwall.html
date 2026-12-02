@@ -1,0 +1,246 @@
+<!doctype html>
+<!--
+  Kindwall's social preview: the GitHub repository's social image and the og:image of
+  /kindwall/. 1280×640; everything that matters stays inside the central 1200×600, because
+  GitHub crops the edges. Render it with `pnpm social` (needs Playwright's Chromium: npx playwright install chromium).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kindwall social preview</title>
+    <style>
+      @font-face {
+        font-family: "Bricolage";
+        src: url("../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2")
+          format("woff2-variations");
+        font-weight: 200 800;
+        font-stretch: 75% 100%;
+      }
+      @font-face {
+        font-family: "Instrument";
+        src: url("../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")
+          format("woff2-variations");
+        font-weight: 400 700;
+      }
+      @font-face {
+        font-family: "JetBrains";
+        src: url("../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+          format("woff2-variations");
+        font-weight: 100 800;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      .card {
+        position: relative;
+        width: 1280px;
+        height: 640px;
+        overflow: hidden;
+        background: #24172e;
+        color: #f2ecf8;
+        font-family: "Instrument", sans-serif;
+      }
+      .safe {
+        position: absolute;
+        inset: 20px 40px;
+        padding: 52px 52px 48px;
+        display: grid;
+        grid-template-columns: 650px 1fr;
+        gap: 40px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-family: "Bricolage", sans-serif;
+        font-weight: 700;
+        font-size: 40px;
+        letter-spacing: -0.015em;
+      }
+      .brand svg {
+        width: 52px;
+        height: 52px;
+      }
+      h1 {
+        margin: 56px 0 0;
+        font-family: "Bricolage", sans-serif;
+        font-optical-sizing: auto;
+        font-stretch: 88%;
+        font-weight: 420;
+        font-size: 66px;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+      }
+      h1 span {
+        display: block;
+      }
+      b {
+        font-weight: 760;
+      }
+      mark {
+        padding: 0 0.08em;
+        margin: 0 -0.08em;
+        border-radius: 0.14em 0.4em 0.22em 0.46em;
+        background: linear-gradient(
+            100deg,
+            #ffd44dcc 0%,
+            #ffd44d 4%,
+            #ffd44de6 50%,
+            #ffd44d 96%,
+            #ffd44d99 100%
+          )
+          no-repeat 0 78% / 100% 0.66em;
+        color: #24172e;
+      }
+      .foot {
+        position: absolute;
+        left: 92px;
+        bottom: 68px;
+        display: grid;
+        gap: 8px;
+        font-family: "JetBrains", monospace;
+        font-size: 21px;
+      }
+      .foot .meta {
+        color: #c3b8d0;
+      }
+      .foot .url {
+        color: #ffd44d;
+      }
+      .wall {
+        position: relative;
+      }
+      .t {
+        position: absolute;
+        width: 330px;
+        padding: 22px 24px;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow:
+          0 30px 60px -24px rgb(0 0 0 / 55%),
+          0 0 0 1px rgb(255 255 255 / 6%);
+      }
+      .t1 {
+        top: 18px;
+        left: 10px;
+        transform: rotate(-4deg);
+      }
+      .t2 {
+        top: 196px;
+        left: 70px;
+        transform: rotate(2.5deg);
+        outline: 3px solid #5b3fd6;
+      }
+      .t3 {
+        top: 372px;
+        left: 0;
+        transform: rotate(-1.5deg);
+      }
+      .stars {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 14px;
+      }
+      .stars svg {
+        width: 20px;
+        height: 20px;
+        fill: #5b3fd6;
+      }
+      .stars .off {
+        fill: #e3dfec;
+      }
+      .line {
+        height: 11px;
+        margin-bottom: 9px;
+        border-radius: 6px;
+        background: #e8e4f1;
+      }
+      .line.hl {
+        background: #ffd44d;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #5b3fd6;
+      }
+      .name {
+        width: 120px;
+        height: 11px;
+        border-radius: 6px;
+        background: #c9c1d8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="safe">
+        <div>
+          <div class="brand">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="14" fill="#3a2648" />
+              <path d="M14 40.5 50 31v9.5L14 50z" fill="#ffc83a" opacity=".95" />
+              <path
+                d="M22 15c-4.4 1.6-7 5.5-7 10.6V35h10V25h-4.6c.3-2.6 1.8-4.4 4.3-5.4zm16 0c-4.4 1.6-7 5.5-7 10.6V35h10V25h-4.6c.3-2.6 1.8-4.4 4.3-5.4z"
+                fill="#f4effa"
+              />
+            </svg>
+            Kindwall
+          </div>
+          <h1>
+            <span><b>Collect</b> testimonials.</span>
+            <span><b>Approve</b> the good ones.</span>
+            <span><b>Show</b> them <mark>on your site.</mark></span>
+          </h1>
+        </div>
+        <div class="wall" aria-hidden="true">
+          <div class="t t1">
+            <div class="stars" data-on="5"></div>
+            <div class="line" style="width: 96%"></div>
+            <div class="line" style="width: 88%"></div>
+            <div class="line" style="width: 54%"></div>
+            <div class="who"><span class="avatar"></span><span class="name"></span></div>
+          </div>
+          <div class="t t2">
+            <div class="stars" data-on="5"></div>
+            <div class="line hl" style="width: 92%"></div>
+            <div class="line" style="width: 98%"></div>
+            <div class="line" style="width: 70%"></div>
+            <div class="who"><span class="avatar"></span><span class="name"></span></div>
+          </div>
+          <div class="t t3">
+            <div class="stars" data-on="4"></div>
+            <div class="line" style="width: 90%"></div>
+            <div class="line" style="width: 62%"></div>
+            <div class="who"><span class="avatar"></span><span class="name"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <span class="meta">Open source · self-hosted · Apache-2.0</span>
+        <span class="url">patchyard.github.io/kindwall</span>
+      </div>
+    </div>
+    <script>
+      const star = "M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z";
+      for (const row of document.querySelectorAll(".stars")) {
+        const on = Number(row.dataset.on);
+        row.innerHTML = Array.from(
+          { length: 5 },
+          (_, i) =>
+            `<svg viewBox="0 0 20 20"${i < on ? "" : ' class="off"'}><path d="${star}"/></svg>`,
+        ).join("");
+      }
+    </script>
+  </body>
+</html>
