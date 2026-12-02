@@ -1,0 +1,45 @@
+---
+import { site } from "../data/site";
+import PatchyardMark from "./PatchyardMark.astro";
+
+interface Props {
+  /** On a tool's page: the tool, shown after the Patchyard name. */
+  product?: { name: string; href: string };
+}
+
+const { product } = Astro.props;
+---
+
+<header class="p-header">
+  <div class="p-wrap p-header-row">
+    <nav class="p-crumbs" aria-label="You are here">
+      <a class="p-wordmark" href="/">
+        <PatchyardMark />
+        <span>Patchyard</span>
+      </a>
+      {product && (
+        <>
+          <span class="p-crumb-sep" aria-hidden="true">
+            /
+          </span>
+          <a class="p-crumb-current" href={product.href}>
+            {product.name}
+          </a>
+        </>
+      )}
+    </nav>
+    <nav class="p-header-nav" aria-label="Patchyard">
+      {product ? (
+        <a href="/#tools">All tools</a>
+      ) : (
+        <>
+          <a href="/#tools">Tools</a>
+          <a class="p-hide-sm" href="/#how-we-work">
+            How we work
+          </a>
+        </>
+      )}
+      <a href={site.github}>GitHub</a>
+    </nav>
+  </div>
+</header>

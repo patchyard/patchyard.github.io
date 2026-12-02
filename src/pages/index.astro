@@ -1,0 +1,129 @@
+---
+import Patch from "../components/Patch.astro";
+import { isExternal, products } from "../data/products";
+import { site } from "../data/site";
+import Base from "../layouts/Base.astro";
+
+const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+const count = words[products.length] ?? String(products.length);
+---
+
+<Base
+  title="Patchyard: open-source software nobody has to pay for"
+  description="Patchyard builds free, open-source replacements for the software teams pay for every month: Kindwall for testimonials and ReproDrop for bug reports."
+>
+  <section class="p-hero p-denim p-hem" aria-labelledby="hero-title">
+    <div class="p-wrap p-hero-grid">
+      <div>
+        <h1 class="p-hero-title" id="hero-title">
+          No one should have to <em>pay for software.</em>
+        </h1>
+        <p class="p-hero-lede">
+          Patchyard builds open-source replacements for the tools teams pay for every month, one at
+          a time. Each one is free to use, change and share under the Apache License, and runs on a
+          server you control. The code, the docs and the list of what's still missing are all
+          public.
+        </p>
+        <div class="p-hero-actions">
+          <a class="p-btn p-btn-cloth" href="#tools">
+            See the tools
+          </a>
+          <a class="p-btn p-btn-ghost" href={site.github}>
+            Patchyard on GitHub
+          </a>
+        </div>
+      </div>
+      <ul class="p-patches" aria-label="Tools">
+        {products.map((product) => (
+          <li>
+            <Patch product={product} link />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="p-section" id="tools" aria-labelledby="tools-title">
+    <div class="p-wrap">
+      <div class="p-section-head">
+        <h2 class="p-section-title" id="tools-title">
+          The tools
+        </h2>
+        <p class="p-section-intro">
+          {count} so far, each standing in for a kind of tool teams usually pay a subscription for.
+          Each has its own repository, releases and documentation, and runs without the others.
+        </p>
+      </div>
+      <ul class="p-tools">
+        {products.map((product) => (
+          <li class="p-tool">
+            <Patch product={product} small />
+            <article aria-labelledby={`tool-${product.slug}`}>
+              <h3 class="p-tool-name" id={`tool-${product.slug}`}>
+                <a href={product.page}>{product.name}</a>
+              </h3>
+              <p class="p-tool-tagline">{product.tagline}</p>
+              <p class="p-tool-desc">{product.description}</p>
+              <dl class="p-facts">
+                <div>
+                  <dt>Runs as</dt>
+                  <dd>{product.runs}</dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd>{product.license}</dd>
+                </div>
+                <div>
+                  <dt>Version</dt>
+                  <dd>{product.version}</dd>
+                </div>
+              </dl>
+              <p class="p-tool-links">
+                <a class="p-btn p-btn-solid" href={product.page}>
+                  {isExternal(product.page) ? `${product.name}'s website` : `About ${product.name}`}
+                </a>
+                <a class="p-btn p-btn-line" href={product.repo}>
+                  Source on GitHub
+                </a>
+              </p>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="p-section p-band" id="how-we-work" aria-labelledby="how-title">
+    <div class="p-wrap">
+      <div class="p-section-head">
+        <h2 class="p-section-title" id="how-title">
+          How we work
+        </h2>
+      </div>
+      <ul class="p-principles">
+        <li class="p-principle">
+          <h3 class="p-principle-title">Free, with no paid tier</h3>
+          <p>
+            Everything is open source, including the parts that would usually be a paid tier. No
+            seat limits, and no feature held back for a price.
+          </p>
+        </li>
+        <li class="p-principle">
+          <h3 class="p-principle-title">Your server, your data</h3>
+          <p>
+            Every tool runs on a server you control, and each one lets you export what it has
+            collected.
+          </p>
+        </li>
+        <li class="p-principle">
+          <h3 class="p-principle-title">Collect less</h3>
+          <p>Privacy by design: collect less instead of redacting more.</p>
+        </li>
+        <li class="p-principle">
+          <h3 class="p-principle-title">Honest status</h3>
+          <p>If something is experimental or unverified, the docs say so.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
