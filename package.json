@@ -1,0 +1,47 @@
+{
+  "name": "patchyard-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Patchyard website: small, useful open-source tools, built in the open.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-dist.mjs",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build",
+    "kindwall:widget": "node scripts/update-kindwall-widget.mjs",
+    "social": "npx -y playwright@1.61.1 screenshot --viewport-size=1280,640 --wait-for-timeout=800 \"file://$PWD/design/social/kindwall.html\" public/kindwall/social-preview.png"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.2.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.2.0",
+    "@fontsource-variable/instrument-sans": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@fontsource-variable/martian-mono": "^5.2.0",
+    "@fontsource-variable/public-sans": "^5.2.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.19.0",
+    "eslint": "^9.39.0",
+    "globals": "^16.5.0",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.6.0",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^4.1.0"
+  }
+}

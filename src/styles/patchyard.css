@@ -1,0 +1,739 @@
+/*
+ * Patchyard: the frame around every tool.
+ *
+ * The idea: a yard of small tools, each one a patch sewn onto denim. Indigo cloth, copper
+ * topstitching, and every tool keeps its own colours on its patch. The frame stays quiet so
+ * the tools can be loud.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --p-ground: #f7f8fb;
+  --p-sheet: #ffffff;
+  --p-chambray: #e9edf5;
+  --p-line: #d5dcea;
+  --p-ink: #0e1a33;
+  --p-ink-2: #3a4864;
+  --p-ink-3: #5f6b84;
+  --p-link: #1d4aa8;
+  --p-link-hover: #12357f;
+
+  --p-denim: #1f3a68;
+  --p-denim-deep: #142a4f;
+  --p-on-denim: #eef2fa;
+  --p-on-denim-2: #b9c6de;
+  --p-thread: #e08a3c;
+
+  --p-font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --p-font-body: "Public Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --p-font-mono: "Martian Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --p-wrap: 72rem;
+  --p-gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --p-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --p-focus: #f2a65a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --p-ground: #0b1222;
+    --p-sheet: #111a2e;
+    --p-chambray: #16213a;
+    --p-line: #26334f;
+    --p-ink: #e8edf7;
+    --p-ink-2: #b4bfd4;
+    --p-ink-3: #8a96ad;
+    --p-link: #9cb8ff;
+    --p-link-hover: #c3d4ff;
+    --p-denim: #162b4f;
+    --p-denim-deep: #0f1f3b;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--p-ground);
+  color: var(--p-ink);
+  font-family: var(--p-font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--p-link);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--p-link-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--p-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.p-wrap {
+  width: min(100% - 2 * var(--p-gutter), var(--p-wrap));
+  margin-inline: auto;
+}
+
+.p-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.p-skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--p-on-denim);
+  color: var(--p-denim-deep);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.p-skip:focus {
+  top: 12px;
+}
+
+/* Denim: the cloth everything is sewn onto. A faint twill, and a copper hem. */
+.p-denim {
+  position: relative;
+  background-color: var(--p-denim);
+  background-image:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 3.5%) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(45deg, rgb(0 0 0 / 7%) 0 1px, transparent 1px 7px);
+  color: var(--p-on-denim);
+}
+
+.p-hem {
+  position: relative;
+}
+
+.p-hem::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  border-top: 2px dashed var(--p-thread);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Header */
+.p-header {
+  background: var(--p-denim-deep);
+  color: var(--p-on-denim);
+  font-size: 0.9375rem;
+}
+
+.p-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+}
+
+.p-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.p-crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.p-crumbs a:hover {
+  text-decoration: underline;
+}
+
+.p-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--p-font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.p-wordmark svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.p-crumb-sep {
+  color: var(--p-thread);
+  font-weight: 700;
+}
+
+.p-crumb-current {
+  font-weight: 600;
+}
+
+.p-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.p-header-nav a {
+  padding: 0.4rem 0.65rem;
+  white-space: nowrap;
+  border-radius: 6px;
+  color: var(--p-on-denim);
+  text-decoration: none;
+}
+
+.p-header-nav a:hover {
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .p-header-nav .p-hide-sm {
+    display: none;
+  }
+}
+
+/* On a phone the tool's own bar says which tool this is; the header keeps to Patchyard. */
+@media (max-width: 480px) {
+  .p-crumb-sep,
+  .p-crumb-current {
+    display: none;
+  }
+}
+
+/* Buttons */
+.p-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.p-btn-cloth {
+  background: var(--p-on-denim);
+  color: var(--p-denim-deep);
+}
+
+.p-btn-cloth:hover {
+  background: #fff;
+  color: var(--p-denim-deep);
+}
+
+.p-btn-ghost {
+  border-color: rgb(238 242 250 / 35%);
+  color: var(--p-on-denim);
+}
+
+.p-btn-ghost:hover {
+  border-color: var(--p-on-denim);
+  color: #fff;
+}
+
+.p-btn-solid {
+  background: var(--p-denim);
+  color: var(--p-on-denim);
+}
+
+.p-btn-solid:hover {
+  background: var(--p-denim-deep);
+  color: #fff;
+}
+
+.p-btn-line {
+  border-color: var(--p-line);
+  color: var(--p-ink);
+}
+
+.p-btn-line:hover {
+  border-color: var(--p-ink-3);
+  color: var(--p-ink);
+}
+
+/* A patch: one tool, sewn on. Colours come from the tool. */
+.p-patch {
+  --tilt: 0deg;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 17rem;
+  aspect-ratio: 8 / 5;
+  padding: 1.25rem;
+  border-radius: 22px;
+  background-color: var(--cloth);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgb(255 255 255 / 4%) 0 1px,
+    transparent 1px 3px
+  );
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  box-shadow:
+    0 0 0 6px var(--edge),
+    0 0 0 7px rgb(0 0 0 / 22%),
+    0 22px 34px -16px rgb(0 0 0 / 60%);
+  outline: 2px dashed var(--thread);
+  outline-offset: -12px;
+  transform: rotate(var(--tilt));
+  transition:
+    transform 0.35s var(--p-ease),
+    box-shadow 0.35s var(--p-ease);
+}
+
+a.p-patch:hover {
+  color: var(--text);
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow:
+    0 0 0 6px var(--edge),
+    0 0 0 7px rgb(0 0 0 / 22%),
+    0 30px 40px -18px rgb(0 0 0 / 65%);
+}
+
+a.p-patch:focus-visible {
+  outline: 2px dashed var(--thread);
+  outline-offset: -12px;
+  box-shadow:
+    0 0 0 6px var(--edge),
+    0 0 0 10px var(--p-focus),
+    0 22px 34px -16px rgb(0 0 0 / 60%);
+}
+
+.p-patch-name {
+  font-family: var(--p-font-display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.p-patch-kind {
+  font-family: var(--p-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  opacity: 0.88;
+}
+
+.p-patch-small {
+  max-width: 11rem;
+  border-radius: 16px;
+  padding: 1rem;
+  outline-offset: -9px;
+  box-shadow:
+    0 0 0 4px var(--edge),
+    0 0 0 5px rgb(0 0 0 / 18%),
+    0 14px 22px -12px rgb(0 0 0 / 45%);
+}
+
+.p-patch-small .p-patch-name {
+  font-size: 1.3rem;
+}
+
+/* Home: hero */
+.p-hero {
+  padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(4rem, 3rem + 5vw, 7rem);
+}
+
+.p-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .p-hero-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+.p-hero-title {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--p-font-display);
+  font-stretch: 108%;
+  font-weight: 780;
+  font-size: clamp(2.35rem, 1.2rem + 4.6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.p-hero-title em {
+  font-style: normal;
+  color: var(--p-thread);
+}
+
+.p-hero-lede {
+  margin: 1.5rem 0 0;
+  max-width: 34rem;
+  color: var(--p-on-denim-2);
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+}
+
+.p-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.p-patches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+  justify-items: center;
+}
+
+.p-patches li:nth-child(odd) .p-patch {
+  --tilt: -4deg;
+}
+
+.p-patches li:nth-child(even) .p-patch {
+  --tilt: 3deg;
+}
+
+@media (min-width: 900px) {
+  .p-patches {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .p-patches li:nth-child(even) {
+    justify-self: end;
+    margin-right: 4%;
+  }
+
+  .p-patches li:nth-child(odd) {
+    justify-self: start;
+    margin-left: 4%;
+  }
+}
+
+@media (max-width: 480px) {
+  .p-patches .p-patch {
+    border-radius: 16px;
+    padding: 0.9rem;
+    outline-offset: -9px;
+  }
+}
+
+/* Home: sections */
+.p-section {
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+}
+
+.p-section-head {
+  max-width: 40rem;
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.p-section-title {
+  margin: 0;
+  font-family: var(--p-font-display);
+  font-stretch: 112%;
+  font-weight: 760;
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.p-section-intro {
+  margin: 0.75rem 0 0;
+  color: var(--p-ink-2);
+  font-size: 1.0625rem;
+}
+
+/* Tools */
+.p-tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.p-tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  padding-block: 2.25rem;
+  border-top: 2px dashed color-mix(in srgb, var(--p-thread) 70%, transparent);
+}
+
+.p-tool:last-child {
+  border-bottom: 2px dashed color-mix(in srgb, var(--p-thread) 70%, transparent);
+}
+
+@media (min-width: 760px) {
+  .p-tool {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.p-tool-name {
+  margin: 0;
+  font-family: var(--p-font-display);
+  font-stretch: 112%;
+  font-weight: 780;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.p-tool-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.p-tool-name a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--p-thread);
+  text-decoration-thickness: 3px;
+}
+
+.p-tool-tagline {
+  margin: 0.4rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.p-tool-desc {
+  margin: 0.75rem 0 0;
+  max-width: 42rem;
+  color: var(--p-ink-2);
+}
+
+.p-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
+}
+
+.p-facts div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.p-facts dt {
+  color: var(--p-ink-3);
+  white-space: nowrap;
+}
+
+.p-facts dd {
+  margin: 0;
+  font-family: var(--p-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.75;
+}
+
+.p-tool-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+/* How we work */
+.p-principles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .p-principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .p-principles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.p-principle {
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--p-thread);
+}
+
+.p-principle-title {
+  margin: 0;
+  font-family: var(--p-font-display);
+  font-stretch: 108%;
+  font-weight: 720;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.p-principle p {
+  margin: 0.5rem 0 0;
+  color: var(--p-ink-2);
+}
+
+.p-band {
+  background: var(--p-chambray);
+}
+
+/* Footer */
+.p-footer {
+  padding-block: 3rem 2rem;
+  font-size: 0.9375rem;
+}
+
+.p-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 760px) {
+  .p-footer-grid {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+}
+
+.p-footer .p-wordmark {
+  color: var(--p-on-denim);
+  text-decoration: none;
+}
+
+.p-footer-tagline {
+  margin: 0.75rem 0 0;
+  max-width: 22rem;
+  color: var(--p-on-denim-2);
+}
+
+.p-footer-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--p-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--p-on-denim-2);
+}
+
+.p-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.p-footer a {
+  color: var(--p-on-denim);
+}
+
+.p-footer a:hover {
+  color: #fff;
+}
+
+.p-footer-note {
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(238 242 250 / 14%);
+  color: var(--p-on-denim-2);
+  font-size: 0.8125rem;
+}
+
+/* Not found */
+.p-lost {
+  padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .p-patch,
+  a.p-patch:hover {
+    transform: rotate(var(--tilt));
+  }
+}
