@@ -2,33 +2,75 @@
 import { kindwall, kindwallHosted } from "../../data/site";
 import Kindwall from "../../layouts/Kindwall.astro";
 
-const { url, maxImageMb, maxVideoMb } = kindwallHosted;
+const {
+  url,
+  signupOpen,
+  maxImageMb,
+  maxVideoMb,
+  submissionsPerHour,
+  minFormSeconds,
+  sleepsAfterMinutes,
+} = kindwallHosted;
+const host = url ? new URL(url).host : null;
 ---
 
 <Kindwall
   title="Kindwall's free hosted server"
-  description="A free Kindwall server run by Patchyard, for trying Kindwall without installing anything. What to expect, and how to move to your own server."
+  description={
+    signupOpen
+      ? "A free Kindwall server run by Patchyard, for trying Kindwall without installing anything. What to expect before you rely on it."
+      : "Kindwall's demo server, run by Patchyard. To use Kindwall, self-host it."
+  }
   current="hosted"
 >
   <section class="kp-hero" aria-labelledby="hosted-title">
     <div class="kp-wrap">
-      <p class="kp-meta">Free · best effort · run by Patchyard</p>
-      <h1 class="kp-h2 kp-hosted-title" id="hosted-title">
-        Try Kindwall <span class="kp-hl kp-hl-draw">without a server</span>
-      </h1>
-      <p class="kp-lede">
-        Patchyard runs a Kindwall server anyone can sign up to. It's the same Kindwall you'd run
-        yourself, on free hosting, so you can make a collection page, collect a few testimonials and
-        put a wall on your site before deciding whether to host your own.
+      <p class="kp-meta">
+        Free · best effort · run by Patchyard{signupOpen ? "" : " · sign-up closed"}
       </p>
+      {signupOpen ? (
+        <h1 class="kp-h2 kp-hosted-title" id="hosted-title">
+          Try Kindwall <span class="kp-hl kp-hl-draw">without a server</span>
+        </h1>
+      ) : (
+        <h1 class="kp-h2 kp-hosted-title" id="hosted-title">
+          Kindwall's <span class="kp-hl kp-hl-draw">demo server</span>
+        </h1>
+      )}
+      {signupOpen ? (
+        <p class="kp-lede">
+          Patchyard runs a Kindwall server anyone can sign up to{host ? `, at ${host}` : ""}. It
+          runs Kindwall 0.1.0, the same code as the repository, on free hosting, so you can make a
+          collection page, collect a few testimonials and put a wall on your site before deciding
+          whether to run your own.
+        </p>
+      ) : (
+        <p class="kp-lede">
+          Patchyard runs Kindwall 0.1.0{host ? ` at ${host}` : ""}, the same code as the repository,
+          on free hosting. Sign-up there is closed. To use Kindwall, run it on your own server.
+        </p>
+      )}
       {url ? (
         <div class="kp-actions">
-          <a class="kp-btn kp-btn-primary" href={url}>
-            Open the hosted server
-          </a>
-          <a class="kp-btn kp-btn-quiet" href="/kindwall/#self-host">
-            Or run your own
-          </a>
+          {signupOpen ? (
+            <>
+              <a class="kp-btn kp-btn-primary" href={url}>
+                Open the hosted server
+              </a>
+              <a class="kp-btn kp-btn-quiet" href="/kindwall/#self-host">
+                Or run your own
+              </a>
+            </>
+          ) : (
+            <>
+              <a class="kp-btn kp-btn-primary" href="/kindwall/#self-host">
+                Self-host Kindwall
+              </a>
+              <a class="kp-btn kp-btn-quiet" href={url}>
+                Open the demo server
+              </a>
+            </>
+          )}
         </div>
       ) : (
         <p class="kp-status" role="status">
@@ -52,31 +94,47 @@ const { url, maxImageMb, maxVideoMb } = kindwallHosted;
       </div>
       <ul class="kp-facts">
         <li>
-          <h3 class="kp-h3">It's free, and best effort</h3>
+          <h3 class="kp-h3">Free, and best effort</h3>
           <p class="kp-fact-text">
-            There is no uptime promise and no support agreement. If it's down, an issue on GitHub is
-            the way to say so.
+            There's no uptime guarantee. It runs on Render's free plan in Virginia (US East), with a
+            Neon Postgres database in AWS us-east-1, and updates are deployed by hand.
           </p>
         </li>
         <li>
           <h3 class="kp-h3">It sleeps when it's quiet</h3>
           <p class="kp-fact-text">
-            After a while with no visitors the server goes to sleep, and the next visitor waits up
-            to a minute while it wakes. That includes people loading a wall on your site.
+            After {sleepsAfterMinutes} minutes without visitors it goes to sleep, and the first
+            visit after that takes about a minute. That includes people loading a wall on your site.
           </p>
         </li>
         <li>
           <h3 class="kp-h3">Smaller uploads</h3>
           <p class="kp-fact-text">
-            Files are kept in the database, so photos and logos can be up to {maxImageMb} MB and
-            videos up to {maxVideoMb} MB. Your own server can allow more.
+            {`Photos, logos and videos are stored in the database, so photos and logos can be up to ${maxImageMb} MB and videos up to ${maxVideoMb} MB. Video recording is on.`}
           </p>
         </li>
         <li>
-          <h3 class="kp-h3">You can take everything with you</h3>
+          <h3 class="kp-h3">Webhooks, but no email</h3>
           <p class="kp-fact-text">
-            Owners and admins can download every testimonial as JSON or CSV from the workspace
-            settings at any time.
+            Email notifications are switched off on this server. Webhooks work, so new testimonials
+            can still reach Zapier, n8n or your own code.
+          </p>
+        </li>
+        <li>
+          <h3 class="kp-h3">Spam limits</h3>
+          <p class="kp-fact-text">
+            Each address can send up to {submissionsPerHour} testimonials an hour, and the
+            collection form has to be open for at least {minFormSeconds} seconds before it can be
+            sent.
+          </p>
+        </li>
+        <li>
+          <h3 class="kp-h3">Keep your own copy</h3>
+          <p class="kp-fact-text">
+            Nothing is backed up beyond what Neon's free plan keeps for a short time. Workspace
+            owners and admins can export every testimonial as JSON or CSV, and delete testimonials
+            and spaces along with their photos and videos. Kindwall 0.1.0 has no way to delete your
+            own account.
           </p>
         </li>
       </ul>

@@ -46,7 +46,9 @@ const commands = [
 >
   <section class="kp-hero" aria-labelledby="kp-title">
     <div class="kp-wrap">
-      <p class="kp-meta">Open source · Apache-2.0 · version 0.1.0</p>
+      <p class="kp-meta">
+        Open source · Apache-2.0 · <a href={kindwall.release}>version 0.1.0</a>
+      </p>
       <h1 class="kp-title" id="kp-title">
         <span class="kp-title-line">
           <span class="kp-verb">Collect</span> testimonials.
@@ -399,8 +401,8 @@ const commands = [
         </h2>
         <p class="kp-intro">
           You need Docker. Kindwall is one container next to Postgres, and a machine with 1 CPU and
-          1 GB of memory is enough. Compose builds the image for you; published images start with
-          the first tagged release.
+          1 GB of memory is enough. Compose builds the image from source, or you can run the
+          published image, <code>{kindwall.image}</code>.
         </p>
         <ul class="kp-docs">
           <li>
@@ -529,7 +531,7 @@ const commands = [
             Not ready to run a server?
           </h2>
           <p class="kp-intro">
-            Try Kindwall on the free hosted server first, then move to your own when you're ready.
+            Try Kindwall on the free hosted server, then run your own when you're ready.
           </p>
         </div>
         <a class="kp-btn kp-btn-primary" href="/kindwall/hosted/">
@@ -560,9 +562,9 @@ const commands = [
           </a>
         </li>
         <li>
-          <a href={kindwall.releases}>
-            <strong>Releases</strong>
-            <span>Tagged versions and Docker images</span>
+          <a href={kindwall.release}>
+            <strong>Version 0.1.0</strong>
+            <span>The first release, and its Docker image</span>
           </a>
         </li>
         <li>

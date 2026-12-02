@@ -15,6 +15,8 @@ export const kindwall = {
   docs: `${kindwallRepo}/tree/main/docs`,
   doc: (file: string, anchor = "") => `${kindwallRepo}/blob/main/docs/${file}${anchor}`,
   releases: `${kindwallRepo}/releases`,
+  release: `${kindwallRepo}/releases/tag/v0.1.0`,
+  image: "ghcr.io/patchyard/kindwall:0.1.0",
   changelog: `${kindwallRepo}/blob/main/CHANGELOG.md`,
   issues: `${kindwallRepo}/issues/new/choose`,
   security: `${kindwallRepo}/blob/main/SECURITY.md`,
@@ -22,15 +24,24 @@ export const kindwall = {
 };
 
 /**
- * Kindwall's free hosted server. Leave `url` as null until the server is live: the hosted page
- * then says it is being set up instead of linking anywhere.
+ * Kindwall's free hosted server, run by Patchyard. The facts here are what the hosted page states;
+ * change them only when the server changes. With `url` set to null the page says the server is
+ * being set up instead of linking anywhere.
  */
 export const kindwallHosted: {
   url: string | null;
+  signupOpen: boolean;
   maxImageMb: number;
   maxVideoMb: number;
+  submissionsPerHour: number;
+  minFormSeconds: number;
+  sleepsAfterMinutes: number;
 } = {
-  url: null,
+  url: "https://kindwall.onrender.com",
+  signupOpen: true,
   maxImageMb: 2,
   maxVideoMb: 15,
+  submissionsPerHour: 20,
+  minFormSeconds: 4,
+  sleepsAfterMinutes: 15,
 };

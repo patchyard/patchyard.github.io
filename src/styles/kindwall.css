@@ -265,6 +265,10 @@
   font-size: 0.8125rem;
 }
 
+.kp .kp-meta a {
+  color: inherit;
+}
+
 .kp-title {
   margin: 0;
   font-family: var(--k-font-display);

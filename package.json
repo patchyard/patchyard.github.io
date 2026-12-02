@@ -19,7 +19,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build",
-    "kindwall:widget": "node scripts/update-kindwall-widget.mjs"
+    "kindwall:widget": "node scripts/update-kindwall-widget.mjs",
+    "social": "npx -y playwright@1.61.1 screenshot --viewport-size=1280,640 --wait-for-timeout=800 \"file://$PWD/design/social/kindwall.html\" public/kindwall/social-preview.png"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.2.0",
