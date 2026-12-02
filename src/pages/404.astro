@@ -1,0 +1,23 @@
+---
+import { products } from "../data/products";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Not found · Patchyard" description="There is no page at this address.">
+  <section class="p-lost">
+    <div class="p-wrap">
+      <h1 class="p-section-title">There's no page at this address</h1>
+      <p class="p-section-intro">It may have moved, or the link may have a typo.</p>
+      <p class="p-tool-links">
+        <a class="p-btn p-btn-solid" href="/">
+          Patchyard home
+        </a>
+        {products.map((product) => (
+          <a class="p-btn p-btn-line" href={product.page}>
+            {product.name}
+          </a>
+        ))}
+      </p>
+    </div>
+  </section>
+</Base>

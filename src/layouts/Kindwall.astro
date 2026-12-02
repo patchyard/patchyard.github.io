@@ -1,0 +1,49 @@
+---
+import "@fontsource-variable/bricolage-grotesque/standard.css";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/kindwall.css";
+import { kindwall } from "../data/site";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Which of Kindwall's pages this is, for the bar's current link. */
+  current: "home" | "hosted";
+}
+
+const { title, description, current } = Astro.props;
+const section = (id: string) => (current === "home" ? `#${id}` : `/kindwall/#${id}`);
+---
+
+<Base
+  title={title}
+  description={description}
+  favicon="/kindwall/favicon.svg"
+  themeColor="#24172e"
+  product={{ name: "Kindwall", href: "/kindwall/" }}
+>
+  <div class="kp">
+    <div class="kp-bar">
+      <div class="kp-wrap kp-bar-row">
+        <a class="kp-brand" href="/kindwall/">
+          <img src="/kindwall/favicon.svg" alt="" width="28" height="28" />
+          Kindwall
+        </a>
+        <nav class="kp-nav" aria-label="Kindwall">
+          <a href={section("demo")}>Demo</a>
+          <a href={section("how-it-works")}>How it works</a>
+          <a href={section("features")}>Features</a>
+          <a href={section("self-host")}>Self-host</a>
+          <a href={section("compare")}>Compare</a>
+          <a href="/kindwall/hosted/" aria-current={current === "hosted" ? "page" : undefined}>
+            Hosted
+          </a>
+          <a href={kindwall.repo}>GitHub</a>
+        </nav>
+      </div>
+    </div>
+    <slot />
+  </div>
+</Base>

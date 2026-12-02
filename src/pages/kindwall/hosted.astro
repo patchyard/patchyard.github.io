@@ -1,0 +1,108 @@
+---
+import { kindwall, kindwallHosted } from "../../data/site";
+import Kindwall from "../../layouts/Kindwall.astro";
+
+const { url, maxImageMb, maxVideoMb } = kindwallHosted;
+---
+
+<Kindwall
+  title="Kindwall's free hosted server"
+  description="A free Kindwall server run by Patchyard, for trying Kindwall without installing anything. What to expect, and how to move to your own server."
+  current="hosted"
+>
+  <section class="kp-hero" aria-labelledby="hosted-title">
+    <div class="kp-wrap">
+      <p class="kp-meta">Free · best effort · run by Patchyard</p>
+      <h1 class="kp-h2 kp-hosted-title" id="hosted-title">
+        Try Kindwall <span class="kp-hl kp-hl-draw">without a server</span>
+      </h1>
+      <p class="kp-lede">
+        Patchyard runs a Kindwall server anyone can sign up to. It's the same Kindwall you'd run
+        yourself, on free hosting, so you can make a collection page, collect a few testimonials and
+        put a wall on your site before deciding whether to host your own.
+      </p>
+      {url ? (
+        <div class="kp-actions">
+          <a class="kp-btn kp-btn-primary" href={url}>
+            Open the hosted server
+          </a>
+          <a class="kp-btn kp-btn-quiet" href="/kindwall/#self-host">
+            Or run your own
+          </a>
+        </div>
+      ) : (
+        <p class="kp-status" role="status">
+          The hosted server is being set up. This page will link to it as soon as it's live. Until
+          then, <a href="/kindwall/#self-host">run Kindwall yourself</a>.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="kp-section kp-tight-top" aria-labelledby="expect-title">
+    <div class="kp-wrap">
+      <div class="kp-section-head">
+        <h2 class="kp-h2" id="expect-title">
+          What to expect
+        </h2>
+        <p class="kp-intro">
+          It runs on free plans, so it has the limits free plans have. Read these before you put a
+          wall from it on a page that matters.
+        </p>
+      </div>
+      <ul class="kp-facts">
+        <li>
+          <h3 class="kp-h3">It's free, and best effort</h3>
+          <p class="kp-fact-text">
+            There is no uptime promise and no support agreement. If it's down, an issue on GitHub is
+            the way to say so.
+          </p>
+        </li>
+        <li>
+          <h3 class="kp-h3">It sleeps when it's quiet</h3>
+          <p class="kp-fact-text">
+            After a while with no visitors the server goes to sleep, and the next visitor waits up
+            to a minute while it wakes. That includes people loading a wall on your site.
+          </p>
+        </li>
+        <li>
+          <h3 class="kp-h3">Smaller uploads</h3>
+          <p class="kp-fact-text">
+            Files are kept in the database, so photos and logos can be up to {maxImageMb} MB and
+            videos up to {maxVideoMb} MB. Your own server can allow more.
+          </p>
+        </li>
+        <li>
+          <h3 class="kp-h3">You can take everything with you</h3>
+          <p class="kp-fact-text">
+            Owners and admins can download every testimonial as JSON or CSV from the workspace
+            settings at any time.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="kp-section kp-flush-top" aria-labelledby="move-title">
+    <div class="kp-wrap">
+      <div class="kp-callout">
+        <div>
+          <h2 class="kp-h2" id="move-title">
+            Ready for your own?
+          </h2>
+          <p class="kp-intro">
+            Run Kindwall with Docker on any server, or for free on Render with a Neon database.
+          </p>
+        </div>
+        <div class="kp-actions">
+          <a class="kp-btn kp-btn-primary" href="/kindwall/#self-host">
+            Self-host Kindwall
+          </a>
+          <a class="kp-btn kp-btn-quiet" href={kindwall.doc("self-hosting.md")}>
+            The guide
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Kindwall>

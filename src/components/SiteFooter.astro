@@ -1,0 +1,54 @@
+---
+import { isExternal, products } from "../data/products";
+import { site } from "../data/site";
+import PatchyardMark from "./PatchyardMark.astro";
+---
+
+<footer class="p-footer p-denim">
+  <div class="p-wrap">
+    <div class="p-footer-grid">
+      <div>
+        <a class="p-wordmark" href="/">
+          <PatchyardMark />
+          <span>Patchyard</span>
+        </a>
+        <p class="p-footer-tagline">{site.tagline}</p>
+      </div>
+      <nav aria-labelledby="footer-tools">
+        <h2 class="p-footer-title" id="footer-tools">
+          Tools
+        </h2>
+        <ul class="p-footer-list">
+          {products.map((product) => (
+            <li>
+              <a href={product.page}>
+                {product.name}
+                {isExternal(product.page) && <span class="p-sr"> (its own website)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-patchyard">
+        <h2 class="p-footer-title" id="footer-patchyard">
+          Patchyard
+        </h2>
+        <ul class="p-footer-list">
+          <li>
+            <a href={site.github}>GitHub</a>
+          </li>
+          <li>
+            <a href={site.x}>X (@patchyard_dev)</a>
+          </li>
+          <li>
+            <a href={site.source}>This site's source</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <p class="p-footer-note">
+      This site sets no cookies, has no analytics and loads nothing from other servers. Its code and
+      text are under the Apache License 2.0.
+    </p>
+  </div>
+</footer>

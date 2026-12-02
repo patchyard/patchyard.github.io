@@ -1,0 +1,56 @@
+---
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/public-sans";
+import "@fontsource-variable/martian-mono";
+import "../styles/patchyard.css";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  favicon?: string;
+  themeColor?: string;
+  /** On a tool's page: the tool, for the header. */
+  product?: { name: string; href: string };
+}
+
+const {
+  title,
+  description,
+  favicon = "/favicon.svg",
+  themeColor = "#142a4f",
+  product,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content={themeColor} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Patchyard" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="p-skip" href="#main">
+      Skip to content
+    </a>
+    <SiteHeader product={product} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
